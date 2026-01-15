@@ -1,0 +1,55 @@
+### 3. Tes Input Data Event (POST)
+POST http://localhost:8000/api/umkms
+Authorization: Bearer 4|pVvDTaKabuE2OWBDeTbaCPZDPVjYGNAymOHxrKGrc45dfa95
+Accept: application/json
+Content-Type: application/json
+
+{
+    "nama_usaha": "Seblak Prasmanan Teh Nini",
+    "pemilik": "Nini Karlina",
+    "kategori": "Makanan",
+    "alamat": "Jl. Dago Atas No. 12",
+    "no_wa": "081234567890"
+}
+
+### 4. Tes Edit Event (Ganti ID "1" sesuai id event kamu)
+PUT http://localhost:8000/api/umkms/2
+Authorization: Bearer 4|pVvDTaKabuE2OWBDeTbaCPZDPVjYGNAymOHxrKGrc45dfa95
+Content-Type: application/json
+Accept: application/json
+
+{
+    "nama_usaha": "Seblak Prasmanan Teh Nini (Revisi)",
+    "pemilik": "Nengser"
+}
+
+### 5. Tes Hapus Event
+DELETE http://localhost:8000/api/umkms/2
+Authorization: Bearer 4|pVvDTaKabuE2OWBDeTbaCPZDPVjYGNAymOHxrKGrc45dfa95
+Accept: application/json
+
+### Tes Register User Baru
+POST http://localhost:8000/api/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Budi Pengusaha",
+    "email": "budi@gmail.com",
+    "password": "password123"
+}
+
+### Tes Login
+POST http://localhost:8000/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "budi@gmail.com",
+    "password": "password123"
+}
+
+### Tes Logout
+POST http://localhost:8000/api/logout
+Authorization: Bearer 7|9EqwqWcnZzqaaAJiolwSsIuPM4N1HV6vNZAt4F3Dfb689cf3
+Accept: application/json

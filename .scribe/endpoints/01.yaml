@@ -1,0 +1,265 @@
+name: 'Manajemen Event'
+description: ''
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/events
+    metadata:
+      custom: []
+      groupName: 'Manajemen Event'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: '1. Ambil Semua Event'
+      description: 'Menampilkan daftar semua event yang ada di database.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer 1|AbCdEfGh...'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/events
+    metadata:
+      custom: []
+      groupName: 'Manajemen Event'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: '2. Tambah Event Baru'
+      description: "Menambahkan data event baru. Mendukung upload file gambar pada kolom 'poster'."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer 1|AbCdEfGh...'
+      Content-Type: multipart/form-data
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      nama_event:
+        custom: []
+        name: nama_event
+        description: 'Nama dari event.'
+        required: true
+        example: 'Festival Kopi'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      penyelenggara:
+        custom: []
+        name: penyelenggara
+        description: 'Nama EO.'
+        required: true
+        example: 'Kopi Jaya'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      lokasi:
+        custom: []
+        name: lokasi
+        description: 'Lokasi acara.'
+        required: true
+        example: 'Bandung Indah Plaza'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      tanggal_mulai:
+        custom: []
+        name: tanggal_mulai
+        description: 'Format YYYY-MM-DD.'
+        required: true
+        example: '2025-12-31'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      slot_tenant:
+        custom: []
+        name: slot_tenant
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      harga_tenant:
+        custom: []
+        name: harga_tenant
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      poster:
+        custom: []
+        name: poster
+        description: 'Gambar poster event (Max 2MB, JPG/PNG).'
+        required: false
+        example: null
+        type: file
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      nama_event: 'Festival Kopi'
+      penyelenggara: 'Kopi Jaya'
+      lokasi: 'Bandung Indah Plaza'
+      tanggal_mulai: '2025-12-31'
+      slot_tenant: architecto
+      harga_tenant: architecto
+    fileParameters:
+      poster: null
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/events/{id}'
+    metadata:
+      custom: []
+      groupName: 'Manajemen Event'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: '3. Update Event'
+      description: |-
+        Mengubah data event berdasarkan ID.
+        Catatan: Untuk saat ini fitur update poster belum disertakan (hanya update teks).
+        * @urlParam id integer required ID dari event. Example: 1
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer 1|AbCdEfGh...'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the event.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/events/{id}'
+    metadata:
+      custom: []
+      groupName: 'Manajemen Event'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: '4. Hapus Event'
+      description: |-
+        Menghapus event secara permanen dari database berdasarkan ID.
+        * @urlParam id integer required ID dari event. Example: 1
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer 1|AbCdEfGh...'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the event.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
